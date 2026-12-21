@@ -149,7 +149,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
 http.createServer(async (req, res) => {
   try {
     const u = new URL(req.url, 'http://x'), p = u.pathname;
-    if (p === '/healthz') return json(res, 200, { ok: 1 });
+    if (p === '/health' || p === '/healthz') return json(res, 200, { status: 'ok' });
     if (p.startsWith('/api/')) {
       if (TOKEN && req.headers['x-token'] !== TOKEN) return json(res, 401, { error: 'Unauthorized' });
       if (req.method === 'POST' && p === '/api/upload') {
